@@ -1,0 +1,58 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+
+      <div class="card shadow p-4">
+        <h3 class="text-center mb-4">Login</h3>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+          <!-- Username -->
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="username"
+              placeholder="Enter your username">
+
+            @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched) {
+              <small class="text-danger">
+                Username is required
+              </small>
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              formControlName="password"
+              placeholder="Enter your password">
+
+            @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+              <small class="text-danger">
+                Password is required
+              </small>
+            }
+          </div>
+
+          <!-- Button -->
+          <div class="d-grid">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="loginForm.invalid">
+              Login
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>

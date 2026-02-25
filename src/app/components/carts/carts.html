@@ -1,0 +1,128 @@
+
+<div class="min-vh-100 d-flex flex-column justify-content-end cart ">
+<div class="container py-5">
+
+  <!-- Titre -->
+  <div class="mb-4 text-center">
+    <h2 class="fw-bold">Mon Panier</h2>
+    <p class="text-muted">Vérifiez vos articles avant de passer commande</p>
+  </div>
+
+  <!-- Panier vide -->
+  <div *ngIf="cartItems.length === 0" class="text-center">
+    <img src="assets/empty-cart.png" width="200" class="mb-3" />
+    <h5>Votre panier est vide</h5>
+    <p class="text-muted">Ajoutez des produits pour continuer vos achats</p>
+
+    <button class="btn btn-primary" routerLink="/all-products">
+      Continuer mes achats
+    </button>
+  </div>
+
+  <!-- Panier avec produits -->
+  <div *ngIf="cartItems.length > 0">
+
+    <div class="row">
+      <!-- Liste produits -->
+      <div class="col-lg-8">
+
+        <div class="card mb-3 shadow-sm" *ngFor="let item of cartItems">
+          <div class="row g-0 align-items-center">
+
+            <!-- Image -->
+            <div class="col-md-3 text-center p-2">
+              <img
+                [src]="'http://localhost:8080/upload/files/' + item.image"
+                class="img-fluid rounded"
+                style="max-height: 120px"
+                alt="{{ item.name }}"
+              />
+            </div>
+
+            <!-- Infos produit -->
+            <div class="col-md-5">
+              <div class="card-body">
+                <h6 class="card-title fw-semibold">{{ item.name }}</h6>
+                <p class="text-muted small mb-1">
+                  {{ item.description | slice:0:60 }}...
+                </p>
+                <span class="fw-bold text-success">
+                  {{ item.price }}TND
+                </span>
+              </div>
+            </div>
+
+            <!-- Quantité -->
+            <div class="col-md-2 text-center">
+              <div class="input-group input-group-sm">
+                <button class="btn btn-outline-secondary" (click)="decrease(item)">
+                  -
+                </button>
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  [(ngModel)]="item.quantity"
+                  readonly
+                />
+                <button class="btn btn-outline-secondary" (click)="add(item)">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Supprimer -->
+            <div class="col-md-2 text-center">
+              <button
+                class="btn btn-outline-danger btn-sm" (click)="removeFromCart(item.id)"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Résumé -->
+      <div class="col-lg-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="mb-3">Résumé</h5>
+
+            <div class="d-flex justify-content-between mb-2">
+              <span>Sous-total</span>
+              <span class="fw-bold">
+                {{sousTotal}}
+                TND
+              </span>
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+              <span>Livraison</span>
+              <span class="text-success">8TND</span>
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between fs-5 fw-bold">
+              <span>Total</span>
+              <span>
+                {{total}}
+                TND
+              </span>
+            </div>
+
+            <button class="btn btn-success w-100 mt-3" routerLink="/passer-commande">
+              Passer la commande
+            </button>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>

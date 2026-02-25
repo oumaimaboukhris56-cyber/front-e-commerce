@@ -1,0 +1,72 @@
+<br>
+<br>
+<div class="container mt-5">
+
+  <h2 class="mb-4 text-center">Confirmation de votre commande</h2>
+
+  <!-- 🔹 Informations utilisateur -->
+  <div class="card mb-4" *ngIf="user$ | async as user">
+    <div class="card-header bg-primary text-white">
+      Informations client
+    </div>
+    <div class="card-body">
+      <p><strong>Nom :</strong> {{ user.fullName }} </p>
+      <p><strong>Email :</strong> {{ user.email }}</p>
+      <p><strong>Téléphone :</strong> {{ user.phone }}</p>
+      <p><strong>Adresse :</strong> {{ user.address }}</p>
+    </div>
+  </div>
+
+  <!-- 🔹 Liste des produits -->
+  <div class="card mb-4">
+    <div class="card-header bg-dark text-white">
+      Produits commandés
+    </div>
+
+    <div class="card-body p-0">
+      <table class="table table-bordered mb-0 text-center align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Produit</th>
+            <th>Prix</th>
+            <th>Quantité</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of cartItems">
+            <td>{{ item.name }}</td>
+            <td>{{ item.price }} DT</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price * item.quantity }} DT</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 🔹 Total général -->
+  <div class="card mb-4">
+    <div class="card-body text-end">
+      <h4>
+        Total général :
+        <span class="text-success">
+          {{total}} DT
+        </span>
+      </h4>
+    </div>
+  </div>
+
+  <!-- 🔹 Boutons -->
+  <div class="d-flex justify-content-between">
+    <button class="btn btn-secondary" routerLink="/carts">
+      Retour au panier
+    </button>
+
+    <button class="btn btn-success" (click)="onSubmit()">
+      Confirmer la commande
+    </button>
+  </div>
+
+</div>

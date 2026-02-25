@@ -1,0 +1,89 @@
+<p>update-products works!</p>
+<div class="container mt-4">
+
+  <h3 class="mb-4 text-center">Update Product</h3>
+
+  <form [formGroup]="productsFormUpdate"
+        (ngSubmit)="onSubmit()"
+        enctype="multipart/form-data">
+
+    <!-- NAME -->
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input type="text"
+             class="form-control"
+             formControlName="name">
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control"
+                rows="3"
+                formControlName="description"></textarea>
+    </div>
+
+    <!-- PRICE -->
+    <div class="mb-3">
+      <label class="form-label">Price</label>
+      <input type="number"
+             class="form-control"
+             formControlName="price">
+    </div>
+
+    <!-- QUANTITY -->
+    <div class="mb-3">
+      <label class="form-label">Quantity</label>
+      <input type="number"
+             class="form-control"
+             formControlName="quantity">
+    </div>
+
+    <!-- STOCK -->
+    <div class="mb-3">
+      <label class="form-label">Stock</label>
+      <input type="number"
+             class="form-control"
+             formControlName="stock">
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="mb-3">
+      <label class="form-label">Category</label>
+
+      <select class="form-select"
+              formControlName="category">
+
+        <option value="">-- Select Category --</option>
+
+        <option *ngFor="let cat of (categories$ | async)"
+        [value]="cat.id">
+  {{ cat.categoryName }}
+</option>
+
+      </select>
+    </div>
+
+    <!-- IMAGE -->
+<img [src]="'http://localhost:8080/upload/files/' + detailsProduct">    
+    <div class="mb-3">
+      <label class="form-label">Image</label>
+
+      <input type="file"
+             class="form-control"
+             accept="image/*"
+             (change)="onFileSelected($event)">
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="d-grid">
+      <button type="submit"
+              class="btn btn-primary"
+              [disabled]="productsFormUpdate.invalid">
+        Update Product
+      </button>
+    </div>
+
+  </form>
+
+</div>

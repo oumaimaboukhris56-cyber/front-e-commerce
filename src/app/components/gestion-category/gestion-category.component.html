@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Gestion des Catégories</h2>
+
+  <div *ngIf="categories$ | async as categories">
+    <table class="table table-striped table-hover table-bordered align-middle" *ngIf="categories.length > 0; else noCategories">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of categories; trackBy: trackById">
+          <th>{{ category.id }}</th>
+          <td>{{ category.categoryName }}</td>
+          <td>{{ category.categoryDescription }}</td>
+          <td>
+            <button class="btn btn-sm btn-primary me-2" (click)="goToUpdate(category.id)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteCategory(category.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noCategories>
+    <div class="alert alert-info">Aucune catégorie disponible.</div>
+  </ng-template>
+</div>

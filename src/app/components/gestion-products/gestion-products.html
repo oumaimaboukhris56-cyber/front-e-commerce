@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Gestion des Produits</h2>
+
+  <!-- Bouton pour ajouter un nouveau produit -->
+  <!-- <div class="mb-3">
+    <button class="btn btn-primary" (click)="addProduct">
+      Ajouter un produit
+    </button>
+  </div> -->
+
+  <!-- Vérification si la liste est vide -->
+  <div *ngIf="(products$ | async) as products">
+    <div *ngIf="products.length === 0" class="alert alert-info">
+      Aucun produit disponible.
+    </div>
+
+    <!-- Tableau des produits -->
+    <table *ngIf="products.length > 0" class="table table-striped table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Description</th>
+          <th>Prix</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.price | currency:'USD' }}</td>
+          <td>
+            <button class="btn btn-sm btn-warning me-2" (click)="goToUpdate(product.id)">
+              Éditer
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="deleteProduct(product.id)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

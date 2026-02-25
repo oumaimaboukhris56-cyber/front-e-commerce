@@ -1,0 +1,71 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">update Category</h5>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="categoryFormUpdate" (ngSubmit)="onSubmit()">
+
+            <!-- Category Name -->
+            <div class="mb-3">
+              <label class="form-label">Category Name</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="categoryName"
+                placeholder="Enter category name"
+              >
+
+              @if (
+                categoryFormUpdate.get('categoryName')?.invalid &&
+                categoryFormUpdate.get('categoryName')?.touched
+              ) {
+                <div class="text-danger small mt-1">
+                  Category name is required
+                </div>
+              }
+            </div>
+
+            <!-- Category Description -->
+            <div class="mb-3">
+              <label class="form-label">Category Description</label>
+              <textarea
+                class="form-control"
+                rows="3"
+                formControlName="categoryDescription"
+                placeholder="Enter category description"
+              ></textarea>
+
+              @if (
+                categoryFormUpdate.get('categoryDescription')?.invalid &&
+                categoryFormUpdate.get('categoryDescription')?.touched
+              ) {
+                <div class="text-danger small mt-1">
+                  Description is required
+                </div>
+              }
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-end">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="categoryFormUpdate.invalid"
+              >
+                <i class="bi bi-save me-1"></i>
+                Save
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+
+<form [formGroup]="registerVendeurForm" (ngSubmit)="onSubmit()" class="container mt-4">
+
+  <!-- Full Name -->
+  <div class="mb-3">
+    <label for="fullName" class="form-label">Nom complet</label>
+    <input type="text" id="fullName" class="form-control" formControlName="fullName">
+    <div *ngIf="registerVendeurForm.get('fullName')?.touched && registerVendeurForm.get('fullName')?.invalid" class="text-danger small">
+      le nom complet est obligatoire
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" id="email" class="form-control" formControlName="email">
+    <div *ngIf="registerVendeurForm.get('email')?.touched && registerVendeurForm.get('email')?.invalid" class="text-danger small">
+      <div *ngIf="registerVendeurForm.get('email')?.errors?.['required']">Email est obligatoire</div>
+      <div *ngIf="registerVendeurForm.get('email')?.errors?.['email']">format email est invalide</div>
+    </div>
+  </div>
+
+  <!-- Birth Date -->
+  <div class="mb-3">
+    <label for="birthDate" class="form-label">Date de naissance</label>
+    <input type="date" id="birthDate" class="form-control" formControlName="birthDate">
+    <div *ngIf="registerVendeurForm.get('birthDate')?.touched && registerVendeurForm.get('birthDate')?.invalid" class="text-danger small">
+      Date de naissance est obligatoire
+    </div>
+  </div>
+
+  <!-- User Name -->
+  <div class="mb-3">
+    <label for="userName" class="form-label">Nom d'utilisateur</label>
+    <input type="text" id="userName" class="form-control" formControlName="userName">
+    <div *ngIf="registerVendeurForm.get('userName')?.touched && registerVendeurForm.get('userName')?.invalid" class="text-danger small">
+      Nom d'utilisateur est obligatoire
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="mb-3">
+    <label for="password" class="form-label">Mot de passe</label>
+    <input type="password" id="password" class="form-control" formControlName="password">
+    <div *ngIf="registerVendeurForm.get('password')?.touched && registerVendeurForm.get('password')?.invalid" class="text-danger small">
+      Mot de passe est obligatoire
+    </div>
+  </div>
+
+  <!-- Phone -->
+  <div class="mb-3">
+    <label for="phone" class="form-label">Numéro de téléphone</label>
+    <input type="text" id="phone" class="form-control" formControlName="phone">
+    <div *ngIf="registerVendeurForm.get('phone')?.touched && registerVendeurForm.get('phone')?.invalid" class="text-danger small">
+      <div *ngIf="registerVendeurForm.get('phone')?.errors?.['required']">Phone is required</div>
+      <div *ngIf="registerVendeurForm.get('phone')?.errors?.['minlength'] || registerVendeurForm.get('phone')?.errors?.['maxlength']">
+        Numéro de téléphone à 12 characters
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Name -->
+  <div class="mb-3">
+    <label for="companyName" class="form-label">Nom d'entreprise</label>
+    <input type="text" id="companyName" class="form-control" formControlName="companyName">
+    <div *ngIf="registerVendeurForm.get('companyName')?.touched && registerVendeurForm.get('companyName')?.invalid" class="text-danger small">
+      Nom d'entreprise est obligatoire
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <button type="submit" class="btn btn-primary" [disabled]="registerVendeurForm.invalid">
+    S'inscrire
+  </button>
+
+</form>

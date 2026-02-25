@@ -1,0 +1,84 @@
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<form [formGroup]="addProductsForm" (ngSubmit)="onSubmit()">
+
+  <!-- Nom du produit -->
+  <div>
+    <label for="name">Nom du produit</label>
+    <input id="name" type="text" formControlName="name" />
+    <div *ngIf="addProductsForm.get('name')?.invalid && addProductsForm.get('name')?.touched">
+      Le nom est requis.
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div>
+    <label for="description">Description</label>
+    <textarea id="description" formControlName="description"></textarea>
+    <div *ngIf="addProductsForm.get('description')?.invalid && addProductsForm.get('description')?.touched">
+      La description est requise.
+    </div>
+  </div>
+
+  <!-- Prix -->
+  <div>
+    <label for="price">Prix</label>
+    <input id="price" type="number" formControlName="price" />
+    <div *ngIf="addProductsForm.get('price')?.invalid && addProductsForm.get('price')?.touched">
+      Le prix est requis.
+    </div>
+  </div>
+
+  <!-- Quantité -->
+  <div>
+    <label for="quantity">Quantité</label>
+    <input id="quantity" type="number" formControlName="quantity" />
+    <div *ngIf="addProductsForm.get('quantity')?.invalid && addProductsForm.get('quantity')?.touched">
+      La quantité est requise.
+    </div>
+  </div>
+
+  <!-- Stock -->
+  <div>
+    <label for="stock">Stock</label>
+    <input id="stock" type="number" formControlName="stock" />
+    <div *ngIf="addProductsForm.get('stock')?.invalid && addProductsForm.get('stock')?.touched">
+      Le stock est requis.
+    </div>
+  </div>
+
+  <!-- Image -->
+  <div>
+    <label for="image">Image</label>
+    <input type="file" (change)="onFileSelected($event)" />
+    <!-- <div *ngIf="addProductsForm.get('image')?.invalid && addProductsForm.get('image')?.touched">
+      L'image est requise.
+    </div> -->
+  </div>
+
+  <!-- Catégorie -->
+  <div>
+    <label for="category">Catégorie</label>
+    <select id="category" formControlName="category" *ngIf="categories$ | async as categories">
+      <option value="">-- Sélectionnez une catégorie --</option>
+      <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.categoryName }}</option>
+    </select>
+    <div *ngIf="addProductsForm.get('category')?.invalid && addProductsForm.get('category')?.touched">
+      La catégorie est requise.
+    </div>
+  </div>
+
+  <!-- Vendeur (disabled) -->
+  <!-- <div>
+    <label for="vendeur">Vendeur</label>
+    <input id="vendeur" type="text" formControlName="vendeur" [value]="userName" />
+  </div> -->
+
+  <!-- Bouton de soumission -->
+  <button type="submit" [disabled]="addProductsForm.invalid">Ajouter le produit</button>
+
+</form>
